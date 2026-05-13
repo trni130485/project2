@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Identity Screen Mockup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: #111;
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      color: #fff;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone {
+      width: 390px;
+      height: 844px;
+      position: relative;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: #073f7c;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.45) transparent;
+    }
+
+    .phone::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .phone::-webkit-scrollbar-thumb {
+      background: rgba(255,255,255,0.45);
+      border-radius: 999px;
+    }
+
+   
+
+   .header {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 390px;
+  height: 77px;
+
+  z-index: 1000;
+  background: #629dd2;
+  padding: 25px 24px 0;
+}
+
+    .status {
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 34px;
+    }
+
+
+    .nav {
+      display: grid;
+      grid-template-columns: 40px 1fr 40px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .back {
+      font-size: 40px;
+      font-weight: 150;
+      line-height: 1;
+      transform: translateY(-2px);
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 400;
+      letter-spacing: 0.5px;
+    }
+
+    .menu {
+      font-size: 29px;
+      line-height: 1;
+      transform: translateY(-4px);
+    }
+
+    .hero {
+  height: 140px;
+  background: #629dd2;
+  position: relative;
+  padding: 30px 24px 0px;
+  z-index: 2;
+
+  margin-top: 77px;
+}
+
+    .meta {
+      color: rgba(255,255,255,0.72);
+      font-size: 14px;
+      line-height: 1.25;
+    }
+
+    .id-number {
+      display: block;
+      color: #fff;
+      font-size: 29px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      margin: 0px 0 1px;
+    }
+
+    .date {
+      display: block;
+      color: #fff;
+      font-size: 17px;
+      margin-top: 2px;
+    }
+
+    .photo {
+  position: absolute;
+  right: 24px;
+  bottom: -36px;
+  width: 154px;
+  height: 157px;
+  background: #f6f6f6;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+    
+    .fixed-bg {
+      position: fixed;
+      inset: 0;
+      width: 390px;
+      margin: 0 auto;
+      left: 0;
+      right: 0;
+      
+
+      background-image:
+        linear-gradient(rgba(7, 63, 125, 0), rgba(7, 63, 125, 0)),
+        url("back.png");
+
+      background-size: cover;
+      background-position: center -35%;
+      background-repeat: no-repeat;
+
+      z-index: 0;
+      pointer-events: none;
+}
+
+    .content {
+  position: relative;
+  min-height: 1120px;
+  padding: 62px 24px 40px;
+  background: transparent;
+  overflow: hidden;
+  z-index: 1;
+}
+
+    .pattern {
+      position: absolute;
+      inset: 0;
+      
+      
+    }
+
+   
+  
+
+    .actions {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px 16px;
+      margin-bottom: 45px;
+    }
+
+
+    .image-button {
+      height: 52px;
+      border-radius: 13px;
+      overflow: hidden;
+      padding: 0;
+      background: transparent;
+
+      border: 1px solid white;
+    }
+
+    .image-button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .fields {
+      position: relative;
+      z-index: 3;
+    }
+
+    .field {
+      border-bottom: 1px solid rgba(255,255,255,0.9);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .label {
+      color: rgba(255,255,255,0.58);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 3px;
+    }
+
+    .value {
+      font-family: "Roboto Condensed", Arial, sans-serif;
+      font-size: 29px;
+      font-weight: 100px;
+      letter-spacing: 1.px;
+    }
+
+    .document-code {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+     margin-left: 25px;
+      color: white;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .copy-img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  flex-shrink: 0;
+margin-right: 5px;
+}
+
+    .travel-note {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      color: rgba(255,255,255,0.52);
+      font-size: 13px;
+      line-height: 1.8;
+      
+    }
+
+    @media (max-width: 430px) {
+  .phone {
+    width: 100vw;
+    height: 100vh;
+  }
+
+  .header {
+    width: 100vw;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <main class="phone">
+
+  <div class="fixed-bg"></div>
+
+
+    <header class="header">
+    
+      <div class="nav">
+        <div class="back">‹</div>
+        <div class="title">Δελτίο Ταυτότητας</div>
+        <div class="menu">⋮</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="meta">
+        Αριθμός Ταυτότητας:
+        <span class="id-number">A02574523</span>
+
+        Ημ. Έκδοσης:
+        <span class="date">18/11/2025</span>
+      </div>
+
+      <div class="photo">
+  <img src="face.jpg" alt="Profile photo">
+</div>
+    </section>
+
+    <section class="content">
+      <div class="pattern">
+      </div>
+      
+
+      <div class="actions">
+        <div class="button image-button">
+          <img src="apple wallet.jpg" alt="Button">
+        </div>
+
+        <div class="button image-button">
+          <img src="pdf.jpg" alt="Button">
+        </div>
+
+       <div class="button image-button">
+          <img src="qrcode.jpg" alt="Button">
+        </div>
+
+        <div class="button image-button">
+          <img src="quickscan.jpg" alt="Button">
+        </div>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <div class="label">Επώνυμο</div>
+          <div class="value">ΑΛΕΞΙΟΥ</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Surname</div>
+          <div class="value">ALEXIOU</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Όνομα</div>
+          <div class="value">ΝΙΚΟΛΑΟΣ</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Given Name</div>
+          <div class="value">NIKOLAOS</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Όνομα Πατέρα</div>
+          <div class="value">ΓΕΩΡΓΙΟΣ</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Father's Name</div>
+          <div class="value">GEORGIOS</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Όνομα Μητέρας (Mother's Name)</div>
+          <div class="value">ΔΙΟΝΥΣΙΑ</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Ημ. Γέννησης (Date of Birth)</div>
+          <div class="value">16/04/2008</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Τόπος Γέννησης (Place of Birth)</div>
+          <div class="value">ΑΜΑΡΟΥΣΙΟ ΑΤΤΙΚΗΣ</div>
+        </div>
+
+        <div class="field">
+          <div class="label">Αρχή Έκδοσης (Issuance Office)</div>
+          <div class="value">Τ.Δ.Ε.Ε. ΧΑΛΚΙΔΑΣ</div>
+        </div>
+      </div>
+
+      <div class="document-code">
+        <span>Κωδικός Εγγράφου: v6zFnryurbeEehUhecshbNT5Zg</span>
+        <img class="copy-img" src="copy2.png" alt="Copy">
+      </div>
+
+      <div class="travel-note">
+        <div>Δεν αποτελεί διεθνές ταξιδιωτικό έγγραφο</div>
+        <div>Not an international travel document</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
